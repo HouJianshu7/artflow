@@ -1,0 +1,2 @@
+# Optional image-search browser; the core graded workflow uses requirements.txt.
+playwright>=1.50,<2

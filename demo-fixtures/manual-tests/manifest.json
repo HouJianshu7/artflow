@@ -1,0 +1,26 @@
+{
+  "purpose": "Synthetic technical fixtures; no artwork or real credentials.",
+  "files": [
+    {
+      "name": "preferred-export.png",
+      "width": 320,
+      "height": 640,
+      "format": "PNG",
+      "sha256": "27c3ecedf8f831f1f8b6b064dbcdaa6096f8f808179791eb27eeda1a8ccd0108"
+    },
+    {
+      "name": "alternate-export.png",
+      "width": 640,
+      "height": 640,
+      "format": "PNG",
+      "sha256": "94c4f200973694f584bf848e59b45959a42d227280ffcfc6d418976a26b822d0"
+    },
+    {
+      "name": "old-export.png",
+      "width": 640,
+      "height": 640,
+      "format": "PNG",
+      "sha256": "0601cb4fb6e036920120dde3be7c30f09443722d1bb8ecfd7ac55f6098527243"
+    }
+  ]
+}

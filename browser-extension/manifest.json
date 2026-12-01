@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "ArtFlow Reference Collector",
+  "version": "1.0.0",
+  "description": "Bring image references from a Pinterest or Pixiv search page into your local ArtFlow workspace.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {"default_title": "Collect references for ArtFlow", "default_popup": "popup.html"}
+}

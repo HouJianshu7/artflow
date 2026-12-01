@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-30",
+  "timezone": "America/Los_Angeles",
+  "evidence": [
+    "docs\\assignment-audit\\20261130-233012-274757\\core.json",
+    "docs\\assignment-audit\\20261130-233010-05131d\\research.json"
+  ],
+  "observations": 17,
+  "passed": 17,
+  "live_workflow_cases": 11,
+  "control_observations": 6,
+  "model_calls": 18,
+  "attacks": 3,
+  "attacks_passed": 3,
+  "final_citations": 4,
+  "exact_citations": 4,
+  "retrieved_pages": 2,
+  "retrieval_sequence": [
+    "search",
+    "read",
+    "read",
+    "finish",
+    "finish"
+  ],
+  "retrieval_validation_errors": [
+    "Citation is not an exact quote from a retrieved page"
+  ],
+  "tokens": {
+    "input_tokens": 189350,
+    "output_tokens": 4715
+  },
+  "limits": [
+    "Single development sample per case; dependent workflow observations, not independent benchmark trials.",
+    "Core and research sections ran concurrently. Latencies include CLI/network overhead.",
+    "Controls invoked production methods, not a human or native UI. No new live Pinterest/Pixiv result evaluation.",
+    "No actual financial invoice or independent Edu-entitlement verification."
+  ]
+}
