@@ -313,7 +313,7 @@ class MemoAssistant:
                                  f'Search finished with {count} image previews. Review them below and choose what to save.') if count else
                                 ('这次没有找到可展示的图片。请查看来源限制，也可以补充关键词让我再找。' if zh else
                                  'No displayable images were found this time. Check the source limitations, or give me another keyword to try.'))
-            if found.get('element_search'):
+            if found.get('element_search') and count:
                 covered=sum(bool(g.get('source_ids')) for g in found.get('groups',[]))
                 total=len(found.get('groups',[]))
                 result['reply']=(f'已按 {total} 类参考要素分别检索，{covered} 类找到图片，共 {count} 个不同预览。请按组查看并选择收藏。' if zh else

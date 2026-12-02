@@ -30,7 +30,7 @@ def valid_preview(source, preference):
         allowed={'pinterest':('pinterest.com',),'pixiv':('pixiv.net',)}.get(preference,('pinterest.com','pixiv.net','commons.wikimedia.org'))
         if domain not in allowed or not web_sources.safe_preview(source.get('preview_url','')):return False
         cdn={'pinterest.com':'pinimg.com','pixiv.net':'pximg.net','commons.wikimedia.org':'wikimedia.org'}[domain]
-        if not ((image.hostname or '')==cdn or (image.hostname or '').endswith('.'+cdn)):return False
+        if not ((image.hostname or '')==cdn or (image.hostname or '').endswith('.'+cdn) or (domain=='pixiv.net' and web_sources.pixiv_embed(source.get('preview_url',''),source.get('url','')))):return False
         if domain=='pinterest.com' and not re.fullmatch(r'/pin/\d+/?',p.path):return False
         if domain=='pixiv.net' and not re.fullmatch(r'/(?:en/)?artworks/\d+/?',p.path):return False
         return bool(source.get('read') or source.get('preview_origin')=='search_index')
@@ -128,6 +128,16 @@ class ElementSearch:
         candidates=[];seen=set();reads=0
         for hit in hits[:8]:
             source={**hit,'read':False}
+            if web_sources.pixiv_artwork_id(source.get('url','')) and preference in ('pixiv','preferred') and reads<4:
+                reads+=1
+                try:
+                    page=self.web.read_page(source['url'])
+                    if web_sources.pixiv_artwork_id(page['url'])!=web_sources.pixiv_artwork_id(source['url']):raise ValueError('Original artwork redirected to a different page.')
+                    source.update(page,read=True,preview_origin='public_page_metadata')
+                    trace.append({'action':'read','reason':'Pixiv original public preview metadata','url':source['url']})
+                except Exception as exc:
+                    trace.append({'action':'read','reason':'Pixiv original public preview unavailable','url':source['url'],'error_type':type(exc).__name__})
+                    continue
             if not valid_preview(source,preference) and urlsplit(source.get('url','')).hostname=='commons.wikimedia.org' and preference in ('preferred','open') and reads<3:
                 reads+=1
                 try:

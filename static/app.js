@@ -568,7 +568,8 @@ const translations = {
   "请使用以下说明准备交付方案，检查后等待我审批：": "Prepare a delivery proposal using this description. Check it, then wait for my approval:",
   "说明较长，请在完整工作台审阅并使用该草稿。": "This description is long. Review and use the saved draft in the full workspace.",
   "搜索结果": "Search results",
-  "已收藏参考": "Saved references"
+  "已收藏参考": "Saved references",
+  "未找到应用支持的公开预览；可能是访问限制或预览格式暂不兼容。请查看原作，或使用图片导入。": "No supported public preview was found. Access restrictions or an unsupported preview format may be the cause. View the original or import an image."
 };
 // translations is injected from translations.json by scripts/build_ui.py.
 let language = localStorage.getItem('artflow-language') === 'zh' ? 'zh' : 'en';
@@ -838,7 +839,9 @@ $('#save-rules').onclick=async()=>{if(!$('#rules-confirm').checked)return messag
 $('#draft-description').onclick=async()=>{message(t('正在根据你提供的事实起草说明，请稍候……'));await act('description-draft',{brief:$('#description-brief').value});};
 
 function safeImage(url){
- try{const p=new URL(url,location.origin);return (p.origin===location.origin&&/^\/reference-image\/[a-f0-9]{64}$/.test(p.pathname))||(p.protocol==='https:'&&!p.username&&!p.password&&(!p.port||p.port==='443')&&/\.(pinimg\.com|pximg\.net|wikimedia\.org)$/.test(p.hostname));}catch{return false;}
+ try{const p=new URL(url,location.origin),q=p.searchParams,keys=[...q.keys()];
+ const pixiv=p.hostname==='embed.pixiv.net'&&p.pathname==='/artwork.php'&&!p.hash&&url.length<=2048&&keys.length===new Set(keys).size&&keys.every(k=>['illust_id','mdate'].includes(k))&&/^[1-9][0-9]{0,19}$/.test(q.get('illust_id')||'')&&(!q.has('mdate')||/^[0-9]{1,20}$/.test(q.get('mdate')));
+ return (p.origin===location.origin&&/^\/reference-image\/[a-f0-9]{64}$/.test(p.pathname))||(p.protocol==='https:'&&!p.username&&!p.password&&(!p.port||p.port==='443')&&(/\.(pinimg\.com|pximg\.net|wikimedia\.org)$/.test(p.hostname)||pixiv));}catch{return false;}
 }
 function updateImageCaption(source){$('#image-dialog-caption').textContent=t('来源：')+(source.platform==='local'?t('本地参考图片'):new URL(source.url).hostname)+t(' · 参考预览不代表转载授权');}
 function openImage(source){
@@ -958,7 +961,7 @@ function drawImageCandidates(area,run){
    save.onclick=()=>act('reference-save-candidate',{run_id:run.id,source_id:sid});card.append(save);grid.append(card);
   }
   section.append(grid);
-  if(group.label&&!count)section.append(el('p',t('这一组暂无可展示的图片，其他组的结果仍可使用。'),'warning'));
+  if(group.label&&!count&&!(group.unknowns||[]).length)section.append(el('p',t('这一组暂无可展示的图片，其他组的结果仍可使用。'),'warning'));
   (group.unknowns||[]).forEach(w=>section.append(el('p',systemText(w),'muted')));
   area.append(section);
  }

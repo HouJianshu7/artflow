@@ -58,4 +58,4 @@ class PreviewTests(unittest.TestCase):
         with patch.dict('os.environ',{'ARTFLOW_BRAVE_API_KEY':'old-key'}),patch.object(web,'account_image_search',return_value=[]):
             _,report=web.reference_search_report('rain')
         self.assertFalse(hasattr(web,'brave_images'))
-        self.assertTrue(all(r['provider']=='chatgpt-image-search' for r in report))
+        self.assertTrue(all(r['provider'] in ('chatgpt-image-search','chatgpt-artwork-search') for r in report))

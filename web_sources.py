@@ -6,7 +6,7 @@ import re
 import socket
 import ssl
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit, quote
+from urllib.parse import urljoin, urlsplit, quote, parse_qsl
 import xml.etree.ElementTree as ET
 
 MAX_BYTES = 1_500_000
@@ -116,19 +116,42 @@ def read_page(url):
     preview=parser.metadata.get('og:image') or parser.metadata.get('twitter:image','')
     preview=urljoin(final,preview) if preview else ''
     # Only known artwork CDNs can be embedded. Never load arbitrary page-selected hosts.
-    if not safe_preview(preview):preview=''
+    if not safe_preview(preview) or (urlsplit(preview).hostname=='embed.pixiv.net' and not pixiv_embed(preview, final)):preview=''
     return {'url':final,'text':' '.join(parser.parts)[:18000], 'sha256':digest, 'links':links[:25],
             'preview_url':preview,'preview_title':parser.metadata.get('og:title','')[:250],
             'preview_description':(parser.metadata.get('og:description') or parser.metadata.get('description',''))[:500]}
 
 
+def pixiv_artwork_id(url):
+    try:
+        p=urlsplit(url)
+        if p.scheme!='https' or p.hostname not in ('pixiv.net','www.pixiv.net') or p.username or p.password or p.port not in (None,443):return None
+        match=re.fullmatch(r'/(?:en/)?artworks/([1-9][0-9]{0,19})/?',p.path)
+        return match[1] if match else None
+    except (ValueError,TypeError):return None
+
+
+def pixiv_embed(url, source_url=None):
+    """Only Pixiv's public artwork preview endpoint, optionally bound to its work."""
+    try:
+        p=urlsplit(url)
+        if len(url)>2048 or p.scheme!='https' or p.hostname!='embed.pixiv.net' or p.username or p.password or p.port not in (None,443) or p.path!='/artwork.php' or p.fragment:return False
+        pairs=parse_qsl(p.query,keep_blank_values=True,strict_parsing=True)
+        values=dict(pairs)
+        if len(values)!=len(pairs) or set(values)-{'illust_id','mdate'} or not re.fullmatch(r'[1-9][0-9]{0,19}',values.get('illust_id','')):return False
+        if 'mdate' in values and not re.fullmatch(r'[0-9]{1,20}',values['mdate']):return False
+        return source_url is None or pixiv_artwork_id(source_url)==values['illust_id']
+    except (ValueError,TypeError):return False
+
+
 def safe_preview(url):
     try:
+        if pixiv_embed(url):return True
         p=urlsplit(url)
         return p.scheme=='https' and not p.username and not p.password and p.port in (None,443) and any(
             p.hostname==domain or (p.hostname or '').endswith('.'+domain)
             for domain in ('pinimg.com','pximg.net','wikimedia.org'))
-    except ValueError:
+    except (ValueError,TypeError):
         return False
 
 
@@ -165,7 +188,7 @@ def reference_search_report(query, preference='preferred'):
                 item['url']='https://www.'+domain+('/pin/'+match[1]+'/' if domain=='pinterest.com' else '/artworks/'+match[1])
                 if item['url'] not in [h['url'] for h in hits]:
                     hits.append(item);accepted.append(item)
-            diagnostics.append({'provider':provider,'domain':domain,'query':scoped,'raw_count':len(rows),
+            diagnostics.append({'provider':'chatgpt-artwork-search' if domain=='pixiv.net' else provider,'domain':domain,'query':scoped,'raw_count':len(rows),
                                 'accepted_count':len(accepted),'usage':getattr(rows,'usage',{}),'limitations':getattr(rows,'limitations',''),'status':'ok' if accepted else 'off_domain_or_non_artwork' if rows else 'empty'})
         except (ValueError,OSError,RuntimeError) as exc:
             diagnostics.append({'provider':provider,'domain':domain,'query':scoped,'raw_count':0,'accepted_count':0,'status':'error','error':str(exc)[:180]})
@@ -179,7 +202,8 @@ def search_reference(query, preference='preferred'):
 def account_image_search(query):
     from providers import AccountSearch
     try:
-        return AccountSearch().search(query)
+        client=AccountSearch()
+        return client.search_pixiv(query) if 'site:pixiv.net' in query else client.search(query)
     except Exception as exc:
         # Do not expose CLI output, auth information or temporary paths to the UI/model.
         raise ValueError('Account image search unavailable or timed out; check the existing ChatGPT login and quota.') from exc

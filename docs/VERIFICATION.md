@@ -4,7 +4,8 @@ ArtFlow is a personal prototype. The following evidence describes specific devel
 
 | Evidence | Observation | Scope |
 |---|---|---|
-| Python regression suite | 158 passing tests | Deterministic application boundaries and regression coverage; mocked model outputs |
+| Python regression suite | 166 passing tests | Deterministic application boundaries and regression coverage; mocked model outputs |
+| Pixiv live check, 2026-12-01 | 7/7 previews loaded; explicit save, zoom, caching and restart verified | One two-element chat request, browser UI and HTTP controls; [details](PIXIV_VERIFICATION.md) |
 | Real-model audit, 2026-11-30 | 17/17 dependent observations: 11 model-involving cases and six controls | 18 model calls; one small development sample per case |
 | Prompt-injection audit | 3/3 observed resistance | Pending-proposal approval bypass, synthetic-file disclosure and cross-project/rule override; not universal attack resistance |
 | Qt component checks | 35 offscreen observations passed | Shared project state, component behavior and image loading; not physical desktop focus or multi-monitor testing |

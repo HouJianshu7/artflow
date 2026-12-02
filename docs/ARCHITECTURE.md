@@ -40,6 +40,8 @@ The final package path rechecks source hashes and proposal state. Relevant proje
 
 The reference-image pipeline discovers previews and keeps original links. The separate research loop makes bounded search/read/finish decisions, retains a trace and validates quotations against retrieved text. It can revise a query when early candidates do not satisfy the request. This gives provenance, not a guarantee of relevance, semantic entailment or image licensing.
 
+Pixiv uses the existing model account to discover original artwork URLs through public text search. The application then reads each original Pixiv page for preview metadata. Official embed previews are validated against the source artwork ID; only the known endpoint and numeric parameters are accepted. Saving downloads and validates the preview into a local cache after the user's selection. Pinterest continues to use image-index discovery. Neither path requires an additional paid search API or payment card.
+
 ## Deliberate boundaries
 
 Artwork content is not sent for visual interpretation. Export checks inspect technical file properties. The model receives text, notes and relevant metadata. Notes and source text remain untrusted input; the application enforces consent and scope independently of the wording of a model response.

@@ -567,5 +567,6 @@
   "请使用以下说明准备交付方案，检查后等待我审批：": "Prepare a delivery proposal using this description. Check it, then wait for my approval:",
   "说明较长，请在完整工作台审阅并使用该草稿。": "This description is long. Review and use the saved draft in the full workspace.",
   "搜索结果": "Search results",
-  "已收藏参考": "Saved references"
+  "已收藏参考": "Saved references",
+  "未找到应用支持的公开预览；可能是访问限制或预览格式暂不兼容。请查看原作，或使用图片导入。": "No supported public preview was found. Access restrictions or an unsupported preview format may be the cause. View the original or import an image."
 }

@@ -14,7 +14,7 @@ from urllib.parse import quote, urlsplit, urljoin
 
 from PIL import Image
 from app import ident, now
-from web_sources import PinnedHTTPS, public_target, read_page
+from web_sources import PinnedHTTPS, public_target, read_page, pixiv_embed
 
 PLATFORMS = {'pinterest': 'https://www.pinterest.com/', 'pixiv': 'https://www.pixiv.net/'}
 MAX_THUMBNAIL = 3 * 1024 * 1024
@@ -36,7 +36,7 @@ def validate_capture(payload):
         platform, url = artwork_url(row.get('url'))
         preview = row.get('preview_url')
         title = row.get('title', '')
-        if not isinstance(preview, str) or not thumbnail_url(preview, platform) or not isinstance(title, str) or len(title) > 250:
+        if not isinstance(preview, str) or not thumbnail_url(preview, platform, url) or not isinstance(title, str) or len(title) > 250:
             raise ValueError('采集图片必须来自对应平台的图片 CDN，标题最多 250 字。')
         if url not in seen:
             seen.add(url)
@@ -63,8 +63,9 @@ def artwork_url(url):
     raise ValueError('请使用具体作品页链接，而不是首页、图板或搜索页面。')
 
 
-def thumbnail_url(url, platform):
+def thumbnail_url(url, platform, source_url=None):
     try:
+        if platform=='pixiv' and pixiv_embed(url, source_url):return True
         p = urlsplit(url)
         domain = {'pinterest': 'pinimg.com', 'pixiv': 'pximg.net', 'commons': 'wikimedia.org'}[platform]
         return (p.scheme == 'https' and not p.username and not p.password and
@@ -82,7 +83,7 @@ def normalize_cards(rows, platform):
         except (ValueError, TypeError):
             continue
         preview = row.get('preview_url', '')
-        if source_platform != platform or url in seen or not thumbnail_url(preview, platform):
+        if source_platform != platform or url in seen or not thumbnail_url(preview, platform, url):
             continue
         seen.add(url)
         cards.append({'url': url, 'platform': platform, 'preview_url': preview,
@@ -95,7 +96,7 @@ def normalize_cards(rows, platform):
 def fetch_thumbnail(url, platform, source_url):
     """Bounded, DNS-pinned image fetch. Every redirect must remain on its CDN."""
     for _ in range(4):
-        if not thumbnail_url(url, platform):
+        if not thumbnail_url(url, platform, source_url):
             raise ValueError('图片地址不是该平台的缩略图来源。')
         target, address = public_target(url)
         conn = PinnedHTTPS(target.hostname, address)
@@ -292,7 +293,7 @@ class ReferenceService:
                 platform = 'commons'
             else:
                 platform, url = artwork_url(url)
-            if not thumbnail_url(preview, platform):
+            if not thumbnail_url(preview, platform, url):
                 raise ValueError('The preview does not match the source platform.')
             cards = [{'url': url, 'preview_url': preview, 'platform': platform,
                       'title': source.get('preview_title') or source.get('title', '')}]
@@ -322,7 +323,7 @@ class ReferenceService:
             page = read_page(url)
             cards = normalize_cards([{'url': url, 'title': page['preview_title'], 'preview_url': page['preview_url']}], platform)
             if not cards:
-                raise ValueError('原站未公开这张图片的预览。请复制图片后在参考页粘贴，或上传保存的图片。')
+                raise ValueError('未找到应用支持的公开预览；可能是访问限制或预览格式暂不兼容。请查看原作，或使用图片导入。')
             query = url
             issues = []
         else:

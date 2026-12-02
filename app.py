@@ -363,7 +363,7 @@ def make_server(store, port=8765):
             self.send_header('Content-Length', str(len(raw)))
             self.send_header('Cache-Control', 'no-store')
             self.send_header('X-Content-Type-Options', 'nosniff')
-            self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.pinimg.com https://*.pximg.net https://*.wikimedia.org; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+            self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.pinimg.com https://*.pximg.net https://*.wikimedia.org https://embed.pixiv.net; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
             if content == 'application/zip':
                 self.send_header('Content-Disposition', 'attachment; filename="'+download_name+'"')
             self.end_headers()

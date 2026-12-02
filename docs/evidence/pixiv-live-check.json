@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-01",
+  "scope": "One real model chat request, browser UI inspection, HTTP controls, actual server restart; isolated synthetic project. No image content analysis.",
+  "query": "Pixiv only: snow scenery and scarf as separate groups",
+  "elapsed_seconds": 28.62,
+  "groups": [
+    {
+      "label": "雪景",
+      "candidate_count": 4
+    },
+    {
+      "label": "围巾",
+      "candidate_count": 3
+    }
+  ],
+  "candidate_count": 7,
+  "browser_loaded_images": 7,
+  "browser_image_dimensions": [
+    1200,
+    630
+  ],
+  "zoom_loaded": true,
+  "automatic_favorites": 0,
+  "explicit_ui_saved_count": 1,
+  "duplicate_save_count": 1,
+  "cross_project_rejected": true,
+  "restart_verified": true,
+  "cached_image": {
+    "status": 200,
+    "mime": "image/jpeg",
+    "bytes": 197866,
+    "sha256": "823441f132693dbc364f1c2af121127fd2f53c8f53b891690d9f6abebd13546b"
+  },
+  "direct_import_status": "completed",
+  "sources": [
+    {
+      "url": "https://www.pixiv.net/artworks/152113995",
+      "preview_url": "https://embed.pixiv.net/artwork.php?illust_id=152113995&mdate=1794754821",
+      "preview_origin": "public_page_metadata",
+      "discovery_url": "https://51pixiv.com/daily-152113995/"
+    },
+    {
+      "url": "https://www.pixiv.net/artworks/152606751",
+      "preview_url": "https://embed.pixiv.net/artwork.php?illust_id=152606751&mdate=1795879010",
+      "preview_origin": "public_page_metadata",
+      "discovery_url": "https://www.teapawt.net/rio_yosida"
+    },
+    {
+      "url": "https://www.pixiv.net/artworks/116836928",
+      "preview_url": "https://embed.pixiv.net/artwork.php?illust_id=116836928&mdate=1710166974",
+      "preview_origin": "public_page_metadata",
+      "discovery_url": "https://safebooru.donmai.us/posts/10006445?q=on_stairs"
+    },
+    {
+      "url": "https://www.pixiv.net/artworks/152650657",
+      "preview_url": "https://embed.pixiv.net/artwork.php?illust_id=152650657&mdate=1795963975",
+      "preview_origin": "public_page_metadata",
+      "discovery_url": "https://safebooru.donmai.us/posts/12663594"
+    },
+    {
+      "url": "https://www.pixiv.net/artworks/127322038",
+      "preview_url": "https://embed.pixiv.net/artwork.php?illust_id=127322038&mdate=1739707563",
+      "preview_origin": "public_page_metadata",
+      "discovery_url": "https://safebooru.donmai.us/posts/11774628?q=brown_scarf"
+    },
+    {
+      "url": "https://www.pixiv.net/artworks/129725659",
+      "preview_url": "https://embed.pixiv.net/artwork.php?illust_id=129725659&mdate=1745666003",
+      "preview_origin": "public_page_metadata",
+      "discovery_url": "https://safebooru.donmai.us/posts/9213501?q=scarf_pull"
+    },
+    {
+      "url": "https://www.pixiv.net/artworks/115819111",
+      "preview_url": "https://embed.pixiv.net/artwork.php?illust_id=115819111&mdate=1707217414",
+      "preview_origin": "public_page_metadata",
+      "discovery_url": "https://safebooru.donmai.us/posts/7185186?q=yeyuan33"
+    }
+  ],
+  "limitations": [
+    "A small live development sample, not a search success-rate benchmark.",
+    "Official social previews, not full-resolution artwork.",
+    "Native desktop dragging/focus was not retested.",
+    "Existing ChatGPT account and its quota required; no additional paid API, new subscription or card binding."
+  ]
+}

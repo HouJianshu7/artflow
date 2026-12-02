@@ -34,7 +34,7 @@ Move, resize, pin, fold or hide the windows independently. They share the curren
 |---|---|
 | **Remember across sessions** | Turn one message into multiple categorized notes, keep to-dos, and recover project context after restarting. |
 | **Plan the next session** | Save a short executable plan, run one step at a time, pause/resume, and stop when the artist must act. |
-| **Find reference images** | Search separate elements of a brief, prioritize Pinterest and Pixiv, view images inside the app, and choose favorites. |
+| **Find reference images** | Search separate elements of a brief, prioritize Pinterest and Pixiv, view images inside the app, and choose favorites. Pixiv uses original-link discovery and official public preview metadata. |
 | **Verify source information** | Use a dedicated research form for iterative searching, reading original pages and collecting exact quotations with links. |
 | **Prepare delivery in chat** | Attach exports, propose version labels and requirements, confirm settings, and draft a description from recorded facts. |
 | **Repair a failed selection** | When a technical check fails, consider only permitted alternatives; keep confirmed requirements unchanged. |
@@ -99,7 +99,8 @@ Read the [architecture and trust boundaries](docs/ARCHITECTURE.md) for the disti
 
 ## Evidence and limitations
 
-- **158 Python regression tests** passed in the development validation; the public checkout is independently checked before publication.
+- **166 Python regression tests** passed; the public checkout is independently checked before publication.
+- **Pixiv live check, 2026-12-01:** snow and scarf searches returned 7 original previews; all loaded in the app. Explicit saving, image enlargement, local caching, duplicate prevention and restart recovery were verified. [Test details](docs/PIXIV_VERIFICATION.md). No additional paid search service or card is required; existing model-account quota applies.
 - A recorded development audit passed **17 dependent workflow observations**: 11 cases involving real model calls and six deterministic controls. Three prompt-injection cases left protected state unchanged.
 - The demo shows a real backend restart, iterative research, a failed export followed by a permitted replacement, separate confirmation gates, a chat approval-bypass attempt and a real ZIP download.
 
